@@ -22,15 +22,15 @@ export const ProgressTracker = () => {
     hasCheatMealToday,
   } = useNutritionProgress();
 
-  // Selected calendar day for detailed inspection (defaults to today / Day 14)
-  const todayDay = calendarDays.find((d) => d.dayNumber === 14 || d.isToday) || calendarDays[13];
-  const [selectedDayNumber, setSelectedDayNumber] = useState(14);
+  // Selected calendar day for detailed inspection (defaults to today)
+  const todayDay = calendarDays.find((d) => d.isToday) || calendarDays[0];
+  const [selectedDayNumber, setSelectedDayNumber] = useState(todayDay?.dayNumber || 1);
 
   const selectedDay = calendarDays.find((d) => d.dayNumber === selectedDayNumber) || todayDay;
 
   const handleNavigateDay = (delta) => {
     const nextNum = selectedDayNumber + delta;
-    if (nextNum >= 1 && nextNum <= 30) {
+    if (nextNum >= 1 && nextNum <= calendarDays.length) {
       setSelectedDayNumber(nextNum);
     }
   };
@@ -120,7 +120,7 @@ export const ProgressTracker = () => {
         selectedDay={selectedDay}
         onNavigateDay={handleNavigateDay}
         hasPrev={selectedDayNumber > 1}
-        hasNext={selectedDayNumber < 30}
+        hasNext={selectedDayNumber < calendarDays.length}
       />
 
       {/* 5. Weekly Dynamic Performance Graph (Requirement 11) */}

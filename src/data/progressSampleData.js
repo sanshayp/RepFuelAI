@@ -14,7 +14,7 @@ export const getScoreCategory = (score) => {
 };
 
 // 30 Days of September 2026 Progress History
-export const defaultCalendarDays = [
+export const septemberSampleCalendarDays = [
   {
     dayNumber: 1,
     dayName: "Tue",
@@ -488,7 +488,7 @@ export const defaultCalendarDays = [
 ];
 
 // Current 7-Day Window (Monday Sep 8 to Sunday Sep 14) for Weekly Graph
-export const defaultWeeklyHistory = [
+export const septemberSampleWeeklyHistory = [
   {
     day: "Mon",
     fullDay: "Monday, Sep 8",
@@ -568,6 +568,82 @@ export const defaultWeeklyHistory = [
     status: "increased"
   }
 ];
+
+const createCurrentMonthCalendar = (today = new Date()) => {
+  const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const todayNumber = currentDate.getDate();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(currentDate);
+
+  return Array.from({ length: daysInMonth }, (_, index) => {
+    const dayNumber = index + 1;
+    const date = new Date(year, month, dayNumber);
+    const dayName = new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date);
+    const isToday = dayNumber === todayNumber;
+    const isFuture = dayNumber > todayNumber;
+
+    if (isFuture) {
+      return {
+        dayNumber,
+        dayName,
+        dateString: `${monthName} ${dayNumber}, ${year}`,
+        calories: 0,
+        calorieTarget: 2400,
+        protein: 0,
+        proteinGoal: 140,
+        steps: 0,
+        stepGoal: 10000,
+        workoutDone: false,
+        hasCheatMeal: false,
+        score: 0,
+        xpEarned: 0,
+        isFuture: true
+      };
+    }
+
+    const sampleIndex = isToday
+      ? 13
+      : Math.min(index % 13, septemberSampleCalendarDays.length - 1);
+    const sample = septemberSampleCalendarDays[sampleIndex];
+
+    return {
+      ...sample,
+      dayNumber,
+      dayName,
+      dateString: `${monthName} ${dayNumber}, ${year}`,
+      isToday,
+      isFuture: false
+    };
+  });
+};
+
+const createCurrentWeekHistory = (today = new Date()) => {
+  const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(currentDate);
+    date.setDate(currentDate.getDate() - (6 - index));
+    const isToday = index === 6;
+    const sample = septemberSampleWeeklyHistory[index];
+    const dayName = new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date);
+    const shortDate = new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric'
+    }).format(date);
+    const fullDayName = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(date);
+
+    return {
+      ...sample,
+      day: dayName,
+      fullDay: `${fullDayName}, ${shortDate}${isToday ? ' (Today)' : ''}`
+    };
+  });
+};
+
+export const defaultCalendarDays = createCurrentMonthCalendar();
+export const defaultWeeklyHistory = createCurrentWeekHistory();
 
 export const initialAchievements = [
   {

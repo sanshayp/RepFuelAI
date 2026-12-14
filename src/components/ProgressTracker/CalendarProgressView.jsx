@@ -60,9 +60,13 @@ export const CalendarProgressView = ({
 }) => {
   const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  // September 1, 2026 starts on a Tuesday (Index 2: Sun=0, Mon=1, Tue=2)
-  // We prepend 2 empty slots so Day 1 falls under Tuesday
-  const leadingEmptySlots = 2;
+  const firstDate = calendarDays[0]?.dateString
+    ? new Date(calendarDays[0].dateString)
+    : new Date();
+  const calendarMonthTitle = calendarDays[0]?.dateString
+    ? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(firstDate)
+    : '';
+  const leadingEmptySlots = firstDate.getDay();
 
   return (
     <div className="calendar-progress-card" role="region" aria-label="Monthly Adherence Calendar">
@@ -73,7 +77,7 @@ export const CalendarProgressView = ({
             <Calendar size={18} />
           </div>
           <div>
-            <h3>September 2026</h3>
+            <h3>{calendarMonthTitle}</h3>
             <p>Daily performance &amp; consistency calendar</p>
           </div>
         </div>

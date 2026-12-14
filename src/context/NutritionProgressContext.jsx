@@ -127,7 +127,7 @@ export const NutritionProgressProvider = ({ children }) => {
     return hasProfile ? safeGetStorage(STORAGE_KEYS.WORKOUT_DONE, false) : true;
   });
 
-  // 6. Calendar Days (30 Days of September 2026)
+  // 6. Calendar Days (generated for the current month)
   const [calendarDays, setCalendarDays] = useState(() => {
     return hasProfile ? safeGetStorage(STORAGE_KEYS.CALENDAR_DAYS, []) : defaultCalendarDays;
   });
