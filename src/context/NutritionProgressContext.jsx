@@ -325,12 +325,12 @@ export const NutritionProgressProvider = ({ children }) => {
     return calculateLevelInfo(totalXp);
   }, [totalXp]);
 
-  // Sync today's live state into Calendar Days (Day 14) and Weekly History (Today)
+  // Sync today's live state into the generated calendar month and weekly history
   useEffect(() => {
     // 1. Sync Calendar Days
     setCalendarDays((prev) => {
       return prev.map((day) => {
-        if (day.dayNumber === 14 || day.isToday) {
+        if (day.isToday) {
           return {
             ...day,
             calories: dailyTotals.calories,
